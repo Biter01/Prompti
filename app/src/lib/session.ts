@@ -6,7 +6,7 @@
  * reporting status, a text editor) are picked up through the folder watcher.
  */
 import type { Analysis, BuildResult, ProjectState } from "@prompti/core";
-import { analyzeSpec, basename, buildPrompts, EditError, EMPTY_STATE, joinPath, readState } from "@prompti/core";
+import { analyzeSpec, basename, buildPrompts, dirname, EditError, EMPTY_STATE, joinPath, readState } from "@prompti/core";
 import type { Layout } from "../blocks/state";
 import type { Host } from "../host/host";
 import { isValidSpecName, newSpecTemplate } from "./template";
@@ -123,15 +123,25 @@ export class Session {
     }
   }
 
-  /** Opens a folder; when it holds exactly one spec (or the first of several), that spec is opened. */
-  async openFolder(folder: string): Promise<void> {
+  /** Lets the user pick a `.plang` file and opens it, with its folder as the project folder. */
+  async pickSpec(): Promise<void> {
+    try {
+      const spec = await this.host.pickSpec();
+      if (spec !== undefined) await this.openFolder(dirname(spec), spec);
+    } catch (e) {
+      this.fail(e);
+    }
+  }
+
+  /** Opens a folder and the given spec in it, or else its first spec (if it has one). */
+  async openFolder(folder: string, spec?: string): Promise<void> {
     this.unwatch?.();
     this.unwatch = undefined;
     const specs = await this.host.listSpecs(folder);
-    this.set({ ...INITIAL, folder, specs });
+    this.set({ ...INITIAL, folder, specs: spec !== undefined && !specs.includes(spec) ? [...specs, spec].sort() : specs });
     this.unwatch = await this.host.watch(folder, () => void this.refresh());
-    const first = specs[0];
-    if (first !== undefined) await this.openSpec(first);
+    const open = spec ?? specs[0];
+    if (open !== undefined) await this.openSpec(open);
   }
 
   async openSpec(specPath: string): Promise<void> {

@@ -32,6 +32,10 @@ export class MemoryHost implements Host {
     return Promise.resolve(this.folder);
   }
 
+  pickSpec(): Promise<string | undefined> {
+    return Promise.resolve([...this.files.keys()].find((p) => p.endsWith(".plang")));
+  }
+
   listSpecs(folder: string): Promise<string[]> {
     return Promise.resolve([...this.files.keys()].filter((p) => p.endsWith(".plang") && dirname(p) === folder).sort());
   }

@@ -6,6 +6,8 @@ export interface Host {
   readonly fs: ProjectFs;
   /** Lets the user pick a project folder (usually the code repository). */
   pickFolder(): Promise<string | undefined>;
+  /** Lets the user pick a `.plang` file; its folder becomes the project folder. */
+  pickSpec(): Promise<string | undefined>;
   /** Full paths of the `.plang` files directly in a folder, sorted. */
   listSpecs(folder: string): Promise<string[]>;
   /** Calls `onChange` (debounced) when files in the folder change. Returns a function that stops watching. */

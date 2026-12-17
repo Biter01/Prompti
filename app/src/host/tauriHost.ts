@@ -1,5 +1,6 @@
 import type { ProjectFs } from "@prompti/core";
 import { joinPath } from "@prompti/core";
+import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import { exists, mkdir, readDir, readTextFile, remove, watch, writeTextFile } from "@tauri-apps/plugin-fs";
 import type { Host } from "./host";
@@ -28,10 +29,14 @@ export const tauriHost: Host = {
     const picked = await open({ directory: true, recursive: true, title: "Open project folder" });
     return typeof picked === "string" ? picked : undefined;
   },
+  async pickSpec() {
+    // picked in Rust, which also opens the file's folder to the file system scope
+    return (await invoke<string | null>("pick_spec")) ?? undefined;
+  },
   async listSpecs(folder) {
     const entries = await readDir(folder);
     return entries
-      .filter((e) => e.isFile && e.name.endsWith(".plang"))
+      .filter((e) => e.isFile && isSpecFile(e.name))
       .map((e) => joinPath(folder, e.name))
       .sort();
   },
@@ -39,6 +44,8 @@ export const tauriHost: Host = {
     return watch(folder, () => onChange(), { recursive: false, delayMs: 300 });
   },
 };
+
+const isSpecFile = (name: string): boolean => name.toLowerCase().endsWith(".plang");
 
 export function isTauri(): boolean {
   return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;

@@ -20,6 +20,14 @@ describe("Session", () => {
     expect(session.state.analysis?.files.map((f) => f.name)).toEqual(["01-backend.md"]);
   });
 
+  it("opens a picked .plang file with its folder as the project folder", async () => {
+    const host = new MemoryHost({ "/repo/plans/shop.plang": SPEC, "/repo/plans/other.plang": SPEC, "/repo/app.plang": SPEC }, "/repo");
+    const session = new Session(host);
+    await session.pickSpec();
+    expect(session.state.folder).toBe("/repo/plans");
+    expect(session.state.specPath).toBe("/repo/plans/shop.plang");
+    expect(session.state.specs).toEqual(["/repo/plans/other.plang", "/repo/plans/shop.plang"]);
+  });
   it("writes every edit to disk and re-analyzes", async () => {
     const { host, session } = await open();
     const ok = await session.edit((s) => addComponent(s, { kind: "task", name: "backend" }, "Db", { fields: [{ name: "desc", value: str("Database") }] }));

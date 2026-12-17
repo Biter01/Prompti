@@ -75,6 +75,7 @@ export function App({ session }: { session: Session }) {
     <div className="app">
       <header className="toolbar">
         <span className="brand">Prompti</span>
+        <button onClick={() => void session.pickSpec()}>Open spec…</button>
         <button onClick={() => void session.pickFolder()}>Open folder…</button>
         {state.folder ? (
           <span className="folder" title={state.folder}>
@@ -137,17 +138,26 @@ export function App({ session }: { session: Session }) {
         <main className="welcome">
           <h1>Plan software by stepwise refinement</h1>
           <p>Open the folder of your code repository. Prompti keeps the plan in a <code>.plang</code> file there and writes one prompt per task.</p>
-          <button className="primary" onClick={() => void session.pickFolder()}>
-            Open project folder…
-          </button>
+          <p className="actions">
+            <button className="primary" onClick={() => void session.pickFolder()}>
+              Open project folder…
+            </button>
+            <button onClick={() => void session.pickSpec()}>Open .plang file…</button>
+          </p>
         </main>
       ) : !state.specPath ? (
         <main className="welcome">
           <h1>No spec in this folder yet</h1>
-          <p>Create one to start modelling.</p>
-          <button className="primary" onClick={() => setNewName("")}>
-            New spec
-          </button>
+          <p>
+            Prompti looks for <code>.plang</code> files directly in the folder, not in its subfolders. Create a new spec here, or
+            open an existing <code>.plang</code> file.
+          </p>
+          <p className="actions">
+            <button className="primary" onClick={() => setNewName("")}>
+              New spec
+            </button>
+            <button onClick={() => void session.pickSpec()}>Open .plang file…</button>
+          </p>
         </main>
       ) : (
         <div className="panes">

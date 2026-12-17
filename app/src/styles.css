@@ -136,6 +136,11 @@ select {
   max-width: 520px;
 }
 
+.welcome .actions {
+  display: flex;
+  gap: 8px;
+}
+
 .panes {
   display: grid;
   grid-template-columns: 280px 1fr 340px;
