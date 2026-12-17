@@ -122,7 +122,8 @@ function scalar(v: Value, lang: Language): string {
   }
 }
 
-function values(v: Value, lang: Language): string[] {
+/** The values of a property as text (a list gives one entry per item). */
+export function valueStrings(v: Value, lang: Language): string[] {
   return v.kind === "list" ? v.items.map((i) => scalar(i, lang)) : [scalar(v, lang)];
 }
 
@@ -185,7 +186,7 @@ export class PromptBuilder {
     const [property, origin] = found;
     return {
       label: this.label(keyword),
-      values: values(property.value, this.lang),
+      values: valueStrings(property.value, this.lang),
       origin: origin === componentPath(comp) ? undefined : this.origin(origin),
       code: keyword === "needs" || keyword === "files",
     };
@@ -194,7 +195,7 @@ export class PromptBuilder {
   private freeFields(comp: Component): Field[] {
     return comp.properties
       .filter((p) => !this.cfg.keywords.has(p.name))
-      .map((p) => ({ label: p.name, values: values(p.value, this.lang) }));
+      .map((p) => ({ label: p.name, values: valueStrings(p.value, this.lang) }));
   }
 
   private customFields(comp: Component): Field[] {
@@ -276,14 +277,14 @@ export class PromptBuilder {
     const fields: Field[] = [];
     for (const name of ["context", "logic"]) {
       const p = prop(rel, name);
-      if (p !== undefined) fields.push({ label: this.label(name), values: values(p.value, this.lang) });
+      if (p !== undefined) fields.push({ label: this.label(name), values: valueStrings(p.value, this.lang) });
     }
     for (const kw of spec.customKeywords(this.cfg)) {
       const p = prop(rel, kw.name);
-      if (p !== undefined) fields.push({ label: kw.label, values: values(p.value, this.lang) });
+      if (p !== undefined) fields.push({ label: kw.label, values: valueStrings(p.value, this.lang) });
     }
     for (const p of rel.properties) {
-      if (!this.cfg.keywords.has(p.name)) fields.push({ label: p.name, values: values(p.value, this.lang) });
+      if (!this.cfg.keywords.has(p.name)) fields.push({ label: p.name, values: valueStrings(p.value, this.lang) });
     }
     return {
       kind: "relation",
@@ -305,7 +306,7 @@ export class PromptBuilder {
       if (p !== undefined) {
         chain.push({
           label: this.label("context"),
-          values: values(p.value, this.lang),
+          values: valueStrings(p.value, this.lang),
           origin: node === comp ? undefined : componentPath(node),
         });
       }
@@ -316,7 +317,7 @@ export class PromptBuilder {
     if (task !== undefined && taskContext !== undefined) {
       chain.push({
         label: this.label("context"),
-        values: values(taskContext.value, this.lang),
+        values: valueStrings(taskContext.value, this.lang),
         origin: this.origin(`task:${task.name}`),
       });
     }
@@ -337,14 +338,14 @@ export class PromptBuilder {
     if (taskDesc !== undefined && taskDesc.value.kind === "string") out.push(paragraph(taskDesc.value.value));
     const taskFiles = task.implicit ? undefined : prop(task, "files");
     if (taskFiles !== undefined) {
-      out.push(fieldList([{ label: this.label("files"), values: values(taskFiles.value, lang), code: true }]));
+      out.push(fieldList([{ label: this.label("files"), values: valueStrings(taskFiles.value, lang), code: true }]));
     }
 
     // Constraints: all context values in the task, with origin
     const ctx = fieldList();
     const taskContext = task.implicit ? undefined : prop(task, "context");
     if (taskContext !== undefined) {
-      for (const v of values(taskContext.value, lang)) {
+      for (const v of valueStrings(taskContext.value, lang)) {
         ctx.fields.push({ label: undefined, values: [v], origin: this.origin(`task:${task.name}`) });
       }
     }
@@ -364,7 +365,7 @@ export class PromptBuilder {
     for (const comp of [...ctxNodes, ...this.taskComps]) {
       const p = prop(comp, "context");
       if (p !== undefined) {
-        for (const v of values(p.value, lang)) {
+        for (const v of valueStrings(p.value, lang)) {
           ctx.fields.push({ label: undefined, values: [v], origin: componentPath(comp) });
         }
       }

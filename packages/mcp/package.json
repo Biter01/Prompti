@@ -1,0 +1,25 @@
+{
+  "name": "@prompti/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server (stdio) that gives coding agents the tasks and prompts of a PromptLang spec.",
+  "type": "module",
+  "bin": {
+    "prompti-mcp": "./dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@prompti/core": "workspace:*",
+    "zod": "^4.6.7",
+    "@prompti/cli": "workspace:*"
+  }
+}

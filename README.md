@@ -34,6 +34,38 @@ pnpm check        # typecheck + lint + tests
 pnpm test         # tests only
 ```
 
+## Command line
+
+```bash
+pnpm build
+node packages/cli/dist/main.js check  path/to/app.plang
+node packages/cli/dist/main.js build  path/to/app.plang      # writes into output_dir (default: prompts/)
+node packages/cli/dist/main.js status path/to/app.plang
+```
+
+`build` also writes `prompts/.promptlang-manifest.json`. On the next build, prompts that the
+spec no longer produces are deleted; only files listed in the manifest are ever deleted.
+
+## MCP server for coding agents
+
+The server runs on stdio and reads the spec on every call, so agents always get current prompts.
+
+| Tool | Purpose |
+| --- | --- |
+| `list_tasks` | tasks in implementation order with status, dependencies and readiness |
+| `next_task` | first ready task together with its prompt |
+| `get_prompt` | prompt of one task |
+| `get_component` | fields (including inherited ones), children and connections of a component |
+| `report_status` | `todo`, `in_progress`, `blocked` or `done`, with an optional note |
+
+Status reports are stored in `<spec>.state.json` next to the spec.
+
+Example for Claude Code (other MCP clients are configured the same way):
+
+```bash
+claude mcp add prompti -- node /path/to/Prompti/packages/mcp/dist/main.js /path/to/repo/app.plang
+```
+
 ## Status
 
 Prompti is a port of the PromptLang prototype from Python to TypeScript.
