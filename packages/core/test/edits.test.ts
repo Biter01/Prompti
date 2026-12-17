@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   addComponent, addKeyword, addRelation, addTask, EditError, fieldValue, formatValue, isIdentifier,
-  moveComponent, moveTask, path, remove, rename, setField, str,
+  moveComponent, moveTask, path, remove, rename, setField, str, updateRelation,
 } from "../src/edits.js";
 import { analyze, componentPath, parse, walk } from "../src/index.js";
 
@@ -104,6 +104,16 @@ describe("addTask, addRelation, addKeyword", () => {
     const out = addKeyword(BASE, { name: "risk", label: "Risk", inherit: true });
     expect(out.startsWith('settings {\n    keyword risk {\n        label: "Risk"\n        inherit: true\n    }\n}\n\ntask backend')).toBe(true);
     expect(parse(out).errors).toEqual([]);
+  });
+});
+
+describe("updateRelation", () => {
+  it("changes end points and the kind of connection", () => {
+    const out = updateRelation(BASE, 0, { source: "Api", target: "Ui", via: "Web Socket" });
+    expect(out).toContain('communicates Api -> Ui via "Web Socket"');
+    expect(updateRelation(out, 0, { via: "WS" })).toContain("communicates Api -> Ui via WS");
+    expect(() => updateRelation(BASE, 0, { via: " " })).toThrow(EditError);
+    expect(() => updateRelation(BASE, 3, { via: "x" })).toThrow(/does not exist/);
   });
 });
 

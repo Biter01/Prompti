@@ -488,3 +488,68 @@ select {
   color: var(--error);
   cursor: pointer;
 }
+
+/* block editor */
+.tab-body.flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.blocks {
+  width: 100%;
+  height: 100%;
+}
+
+.blocks .blocklyToolbox {
+  border-right: 1px solid var(--line);
+}
+
+/* connections overview */
+.graph .lane {
+  fill: #ffffff;
+  stroke: var(--line);
+}
+
+.graph .lane-title {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--muted);
+  text-transform: uppercase;
+}
+
+.graph .node rect {
+  fill: #4c97ff;
+  stroke: #3373cc;
+  cursor: pointer;
+}
+
+.graph .node.existing rect {
+  fill: #9a9fb0;
+  stroke: #7d8396;
+}
+
+.graph .node text {
+  fill: white;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.graph .edge {
+  fill: none;
+  stroke: #59c059;
+  stroke-width: 2;
+}
+
+.graph .edge-label {
+  font-size: 11px;
+  fill: #2e7d32;
+  paint-order: stroke;
+  stroke: #f6f7f9;
+  stroke-width: 4px;
+}
+
+.toolbar .history {
+  display: flex;
+  gap: 4px;
+}

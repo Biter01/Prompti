@@ -75,9 +75,24 @@ pnpm --filter @prompti/app tauri build  # installer for the current platform
 ```
 
 Open the folder of a code repository; Prompti opens the `.plang` file in it (or creates one).
-Every change is written to the file at once, the outline, problems, task status and prompt
-preview update live, and changes made by agents or other editors are picked up by a file
-watcher. **Generate prompts** writes the prompt files into `output_dir`.
+
+- **Blocks**: the spec as Scratch-like blocks. Tasks and components are C-shaped blocks with a
+  mouth for fields and one for sub-components; drag fields and components from the palette,
+  rename them in place, drag them elsewhere, or drop them on the trash can. The palette is
+  generated from the spec, so declared keywords appear as field blocks. `needs`, `changes`
+  and connection ends are dropdowns of existing components. Problems appear as warnings on
+  the blocks they concern.
+- **Connections**: a small overview of who talks to whom, by task.
+- **Details**, **Prompt** and **Source** (read only) for the selected node.
+
+Every change is written to the spec at once (with undo and redo); the outline, problems, task
+status and prompt preview update live, and changes made by agents or other editors are picked
+up by a file watcher. **Generate prompts** writes the prompt files into `output_dir`.
+Block positions are kept in `<spec>.layout.json` next to the spec.
+
+An end-to-end check of the block editor runs against the browser demo:
+`pnpm --filter @prompti/app build && pnpm --filter @prompti/app preview`, then
+`CHROME_PATH=/path/to/chrome pnpm --filter @prompti/app e2e`.
 
 ## Status
 

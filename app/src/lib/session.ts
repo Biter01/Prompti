@@ -7,6 +7,7 @@
  */
 import type { Analysis, BuildResult, ProjectState } from "@prompti/core";
 import { analyzeSpec, basename, buildPrompts, EditError, EMPTY_STATE, joinPath, readState } from "@prompti/core";
+import type { Layout } from "../blocks/state";
 import type { Host } from "../host/host";
 import { isValidSpecName, newSpecTemplate } from "./template";
 
@@ -29,6 +30,10 @@ export interface SessionState {
   readonly lastBuild: BuildSummary | undefined;
   /** Message for the user about the last action that failed. */
   readonly message: string | undefined;
+  /** Positions of the top-level blocks (`<spec>.layout.json`). */
+  readonly layout: Layout;
+  readonly canUndo: boolean;
+  readonly canRedo: boolean;
 }
 
 const INITIAL: SessionState = {
@@ -40,12 +45,38 @@ const INITIAL: SessionState = {
   status: EMPTY_STATE,
   lastBuild: undefined,
   message: undefined,
+  layout: {},
+  canUndo: false,
+  canRedo: false,
 };
+
+/** `shop.plang` -> `shop.plang.layout.json`, next to the spec. */
+export function layoutPath(specPath: string): string {
+  return `${specPath}.layout.json`;
+}
+
+function parseLayout(text: string | undefined): Layout {
+  if (text === undefined) return {};
+  try {
+    const data = JSON.parse(text) as { positions?: Record<string, { x?: unknown; y?: unknown }> };
+    const out: Record<string, { x: number; y: number }> = {};
+    for (const [id, p] of Object.entries(data.positions ?? {})) {
+      if (typeof p.x === "number" && typeof p.y === "number") out[id] = { x: Math.round(p.x), y: Math.round(p.y) };
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+const HISTORY = 100;
 
 export class Session {
   private current: SessionState = INITIAL;
   private readonly listeners = new Set<() => void>();
   private unwatch: (() => void) | undefined;
+  private past: string[] = [];
+  private future: string[] = [];
 
   constructor(readonly host: Host) {}
 
@@ -73,6 +104,15 @@ export class Session {
     this.set({ message: undefined });
   }
 
+  /** Shows a message to the user (e.g. why a block could not be placed). */
+  notify(message: string): void {
+    this.set({ message });
+  }
+
+  private history(): Pick<SessionState, "canUndo" | "canRedo"> {
+    return { canUndo: this.past.length > 0, canRedo: this.future.length > 0 };
+  }
+
   /** Lets the user pick a folder and opens it. */
   async pickFolder(): Promise<void> {
     try {
@@ -97,7 +137,10 @@ export class Session {
   async openSpec(specPath: string): Promise<void> {
     const source = (await this.host.fs.readText(specPath)) ?? "";
     const status = await readState(this.host.fs, specPath);
-    this.set({ specPath, source, analysis: analyzeSpec(specPath, source), status, lastBuild: undefined, message: undefined });
+    const layout = parseLayout(await this.host.fs.readText(layoutPath(specPath)));
+    this.past = [];
+    this.future = [];
+    this.set({ specPath, source, analysis: analyzeSpec(specPath, source), status, layout, lastBuild: undefined, message: undefined, ...this.history() });
   }
 
   /** Creates `<folder>/<name>.plang` from the template and opens it. */
@@ -130,7 +173,15 @@ export class Session {
       throw e;
     }
     if (next === this.current.source) return true;
-    this.set({ source: next, analysis: analyzeSpec(specPath, next), message: undefined });
+    this.past = [...this.past.slice(-HISTORY + 1), this.current.source];
+    this.future = [];
+    return this.write(next);
+  }
+
+  private async write(next: string): Promise<boolean> {
+    const specPath = this.current.specPath;
+    if (specPath === undefined) return false;
+    this.set({ source: next, analysis: analyzeSpec(specPath, next), message: undefined, ...this.history() });
     try {
       await this.host.fs.writeText(specPath, next);
     } catch (e) {
@@ -138,6 +189,33 @@ export class Session {
       return false;
     }
     return true;
+  }
+
+  async undo(): Promise<void> {
+    const previous = this.past.pop();
+    if (previous === undefined) return;
+    this.future.push(this.current.source);
+    await this.write(previous);
+  }
+
+  async redo(): Promise<void> {
+    const next = this.future.pop();
+    if (next === undefined) return;
+    this.past.push(this.current.source);
+    await this.write(next);
+  }
+
+  /** Stores the positions of the top-level blocks next to the spec. */
+  async saveLayout(layout: Layout): Promise<void> {
+    const specPath = this.current.specPath;
+    if (specPath === undefined) return;
+    this.set({ layout });
+    const positions = Object.fromEntries(Object.entries(layout).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+    try {
+      await this.host.fs.writeText(layoutPath(specPath), `${JSON.stringify({ version: 1, positions }, null, 2)}\n`);
+    } catch (e) {
+      this.fail(e);
+    }
   }
 
   /** Writes the prompts into the output directory (the Play button). */
@@ -175,7 +253,10 @@ export class Session {
       const status = await readState(this.host.fs, specPath);
       const patch: Partial<SessionState> = { specs, status };
       if (source !== this.current.source) {
-        Object.assign(patch, { source, analysis: analyzeSpec(specPath, source) });
+        // changed by someone else: the history no longer fits the text
+        this.past = [];
+        this.future = [];
+        Object.assign(patch, { source, analysis: analyzeSpec(specPath, source), ...this.history() });
       }
       this.set(patch);
     } catch (e) {

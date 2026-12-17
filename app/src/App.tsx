@@ -1,6 +1,8 @@
 import type { Diagnostic } from "@prompti/core";
 import { basename, taskOverview } from "@prompti/core";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { BlockEditor } from "./blocks/BlockEditor";
+import { ConnectionsGraph } from "./components/ConnectionsGraph";
 import { Details } from "./components/Details";
 import { Outline } from "./components/Outline";
 import { Problems } from "./components/Problems";
@@ -10,13 +12,21 @@ import type { Session } from "./lib/session";
 import { buildTree, findNode, nodeAt, offsetOf, taskOf } from "./lib/tree";
 import { useSession } from "./useSession";
 
-type Tab = "details" | "prompt" | "source";
+type Tab = "blocks" | "connections" | "details" | "prompt" | "source";
+
+const TAB_TITLES: Record<Tab, string> = {
+  blocks: "Blocks",
+  connections: "Connections",
+  details: "Details",
+  prompt: "Prompt",
+  source: "Source (read only)",
+};
 
 export function App({ session }: { session: Session }) {
   const state = useSession(session);
   const [selected, setSelected] = useState<string>();
   const [selectedTask, setSelectedTask] = useState<string>();
-  const [tab, setTab] = useState<Tab>("details");
+  const [tab, setTab] = useState<Tab>("blocks");
   const [newName, setNewName] = useState<string>();
 
   const analysis = state.analysis;
@@ -31,6 +41,25 @@ export function App({ session }: { session: Session }) {
   const prompt = promptIndex >= 0 ? analysis?.files[promptIndex] : undefined;
   const errors = analysis?.diagnostics.filter((d) => d.level === "error").length ?? 0;
 
+  // undo and redo outside of text inputs
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) return;
+      if (!(e.ctrlKey || e.metaKey)) return;
+      const key = e.key.toLowerCase();
+      if (key === "z" && !e.shiftKey) {
+        e.preventDefault();
+        void session.undo();
+      } else if (key === "y" || (key === "z" && e.shiftKey)) {
+        e.preventDefault();
+        void session.redo();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [session]);
+
   const showDiagnostic = (d: Diagnostic) => {
     if (!analysis) return;
     const at = d.span?.start ?? (d.pos ? offsetOf(analysis.document.source, d.pos.line, d.pos.col) : 0);
@@ -38,7 +67,7 @@ export function App({ session }: { session: Session }) {
     if (hit) {
       setSelected(hit.id);
       setSelectedTask(undefined);
-      setTab("details");
+      if (tab !== "blocks") setTab("details");
     }
   };
 
@@ -84,6 +113,16 @@ export function App({ session }: { session: Session }) {
           )
         ) : null}
         <span className="spacer" />
+        {state.specPath ? (
+          <span className="history">
+            <button disabled={!state.canUndo} onClick={() => void session.undo()} title="Undo (Ctrl+Z)">
+              ↶ Undo
+            </button>
+            <button disabled={!state.canRedo} onClick={() => void session.redo()} title="Redo (Ctrl+Y)">
+              ↷ Redo
+            </button>
+          </span>
+        ) : null}
         <button
           className="play"
           disabled={!state.specPath || errors > 0}
@@ -118,13 +157,25 @@ export function App({ session }: { session: Session }) {
           </aside>
           <main className="pane center">
             <nav className="tabs" role="tablist">
-              {(["details", "prompt", "source"] as const).map((t) => (
+              {(["blocks", "connections", "details", "prompt", "source"] as const).map((t) => (
                 <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "active" : undefined} onClick={() => setTab(t)}>
-                  {t === "details" ? "Details" : t === "prompt" ? `Prompt${promptTask ? `: ${promptTask}` : ""}` : "Source (read only)"}
+                  {t === "prompt" && promptTask ? `Prompt: ${promptTask}` : TAB_TITLES[t]}
                 </button>
               ))}
             </nav>
-            <section className="tab-body">
+            <section className={`tab-body${tab === "blocks" ? " flush" : ""}`}>
+              {tab === "blocks" && analysis ? (
+                <BlockEditor session={session} analysis={analysis} layout={state.layout} focus={selected} onSelect={(id) => id && setSelected(id)} />
+              ) : null}
+              {tab === "connections" ? (
+                <ConnectionsGraph
+                  program={analysis?.program}
+                  onSelect={(p) => {
+                    setSelected(`component:${p}`);
+                    setTab("details");
+                  }}
+                />
+              ) : null}
               {tab === "details" ? <Details node={node} analysis={analysis} tasks={tasks} /> : null}
               {tab === "prompt" ? (
                 prompt ? <pre className="prompt">{prompt.content}</pre> : <p className="empty">No prompt: the spec has errors or no tasks.</p>

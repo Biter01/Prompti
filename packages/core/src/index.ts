@@ -20,12 +20,12 @@ export { Program, validate } from "./validator.js";
 export type { Resolved, ResolvedRelation } from "./validator.js";
 export * as spec from "./spec.js";
 export {
-  addComponent, addKeyword, addRelation, addTask, applyEdits, EditError, fieldValue, formatValue, indentUnit,
-  isIdentifier, moveComponent, moveTask, path, remove, rename, setField, str,
+  addComponent, addKeyword, addRelation, addTask, allComponents, applyEdits, EditError, fieldValue, formatValue, indentUnit,
+  isIdentifier, moveComponent, moveTask, path, remove, rename, setField, str, updateRelation,
 } from "./edits.js";
 export type {
-  AddComponentOptions, AddRelationInput, FieldInput, FieldValue, KeywordInput, NodeRef, ParentRef, RemoveOptions,
-  TextEdit,
+  AddComponentOptions, AddRelationInput, FieldInput, FieldValue, KeywordInput, NodeRef, ParentRef, RelationChange,
+  RemoveOptions, TextEdit,
 } from "./edits.js";
 export type { Config, KeywordDef, Language, OutputFormat, SectionName } from "./spec.js";
 export { analyze, compileSource } from "./analyze.js";

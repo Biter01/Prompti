@@ -188,6 +188,16 @@ function isBlankLine(src: string, start: number): boolean {
 
 // ---------------------------------------------------------------- document helpers
 
+/** All components of a document in source order (tasks, loose and existing blocks as they appear). */
+export function allComponents(doc: Document): Component[] {
+  const out: Component[] = [];
+  for (const item of doc.items) {
+    if (item.kind === "task") for (const c of item.components) out.push(...walk(c));
+    else if (item.kind === "component") out.push(...walk(item));
+  }
+  return out;
+}
+
 class Doc {
   readonly src: string;
   readonly doc: Document;
@@ -203,12 +213,9 @@ class Doc {
 
   readonly errors: number;
 
+  /** All components in source order. */
   allComponents(): Component[] {
-    const out: Component[] = [];
-    for (const t of this.doc.tasks) for (const c of t.components) out.push(...walk(c));
-    for (const c of this.doc.components) out.push(...walk(c));
-    for (const c of this.doc.existing) out.push(...walk(c));
-    return out;
+    return allComponents(this.doc);
   }
 
   component(path: string): Component {
@@ -785,4 +792,30 @@ export function addKeyword(source: string, input: KeywordInput): string {
     ? { start: lineEnd(d.src, last.span.end), end: lineEnd(d.src, last.span.end), text: `${text}\n` }
     : insertLines(d, closingBrace(settings.span), text, d.indentOf(settings.span));
   return reparseOk(new Doc(source), applyEdits(d.src, [edit]));
+}
+
+export interface RelationChange {
+  readonly source?: string;
+  readonly target?: string;
+  /** Kind of connection; written as an identifier when possible, else quoted. */
+  readonly via?: string;
+}
+
+/** Changes the end points or the kind of a connection (`communicates A -> B via X`). */
+export function updateRelation(source: string, index: number, change: RelationChange): string {
+  const d = new Doc(source);
+  const rel = d.relation(index);
+  const edits: TextEdit[] = [];
+  if (change.source !== undefined && change.source !== dotted(rel.source)) {
+    edits.push({ ...rel.source.span, text: formatValue(path(change.source)) });
+  }
+  if (change.target !== undefined && change.target !== dotted(rel.target)) {
+    edits.push({ ...rel.target.span, text: formatValue(path(change.target)) });
+  }
+  const currentVia = rel.via.kind === "string" ? rel.via.value : dotted(rel.via);
+  if (change.via !== undefined && change.via !== currentVia) {
+    if (change.via.trim() === "") throw new EditError("The kind of connection must not be empty");
+    edits.push({ ...rel.via.span, text: isIdentifier(change.via) ? change.via : quoted(change.via) });
+  }
+  return edits.length === 0 ? d.src : reparseOk(d, applyEdits(d.src, edits));
 }
