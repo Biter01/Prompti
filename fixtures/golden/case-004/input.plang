@@ -1,0 +1,3 @@
+component Frontend { desc: "f" component Button { desc: "b" } }
+component Server { desc: "s" }
+communicates Frontend -> Server via HTTP

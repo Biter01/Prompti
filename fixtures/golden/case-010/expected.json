@@ -1,0 +1,8 @@
+{
+  "name": "test",
+  "parseError": {
+    "line": 1,
+    "col": 1,
+    "messageDe": "Eine Verbindung beginnt mit 'communicates', z. B. communicates A -> B via HTTP"
+  }
+}

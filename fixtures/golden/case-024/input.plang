@@ -1,0 +1,2 @@
+existing A { desc: "a" }
+task t { changes: B component B { desc: "b" } }

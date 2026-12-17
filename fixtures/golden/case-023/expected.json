@@ -1,0 +1,8 @@
+{
+  "name": "test",
+  "parseError": {
+    "line": 1,
+    "col": 10,
+    "messageDe": "'existing' darf nicht in einem task stehen (nur auf oberster Ebene)"
+  }
+}

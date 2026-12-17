@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 2,
+      "col": 1,
+      "messageDe": "Gemischter Modus: Entweder stehen alle Komponenten in task-Blöcken oder keine (erster task in Zeile 1)"
+    }
+  ]
+}

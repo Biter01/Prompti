@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 32,
+      "messageDe": "'needs' erwartet Komponenten-Pfade oder Task-Namen ohne Anführungszeichen, z. B. needs: Backend.restapi"
+    }
+  ]
+}

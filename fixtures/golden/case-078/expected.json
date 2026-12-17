@@ -1,0 +1,14 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "warning",
+      "line": 1,
+      "col": 25,
+      "messageDe": "'contxt' ist kein Keyword und wird als freie Property übernommen. Tippfehler für 'context'?"
+    }
+  ],
+  "files": [
+    "test.md"
+  ]
+}

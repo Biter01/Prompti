@@ -8,3 +8,6 @@
 *.png   binary
 *.ico   binary
 *.icns  binary
+
+# Golden files must stay byte for byte (some inputs deliberately use CRLF or a BOM)
+fixtures/golden/** -text

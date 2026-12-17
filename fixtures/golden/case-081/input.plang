@@ -1,0 +1,5 @@
+settings { keyword security { label: "S" } }
+
+component A {
+    desc: "Komponente A"
+}

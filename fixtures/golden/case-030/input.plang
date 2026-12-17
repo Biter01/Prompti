@@ -1,0 +1,2 @@
+existing A { desc: "a" needs: B }
+task t { component B { desc: "b" } }

@@ -1,0 +1,5 @@
+existing A { desc: "a" }
+
+component A {
+    desc: "Komponente A"
+}

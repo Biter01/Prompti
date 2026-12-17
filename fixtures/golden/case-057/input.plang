@@ -1,0 +1,4 @@
+component A {
+    desc: "Komponente A"
+}
+settings { }

@@ -1,0 +1,17 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "warning",
+      "line": 1,
+      "col": 1,
+      "messageDe": "Bestand 'A' wird nirgends verwendet (weder needs, changes noch communicates) und erscheint in keinem Prompt"
+    },
+    {
+      "level": "error",
+      "line": 2,
+      "col": 19,
+      "messageDe": "changes: 'Ax' existiert nicht. Meintest du 'A'?"
+    }
+  ]
+}

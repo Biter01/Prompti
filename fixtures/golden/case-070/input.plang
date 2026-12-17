@@ -1,0 +1,1 @@
+task t { farbe: "rot" component A { desc: "a" } }

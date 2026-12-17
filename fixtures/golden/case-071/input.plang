@@ -1,0 +1,2 @@
+task t { component A { desc: "a" } }
+component B { desc: "b" }

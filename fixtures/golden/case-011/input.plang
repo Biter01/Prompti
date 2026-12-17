@@ -1,0 +1,6 @@
+component A {
+    desc: "Komponente A"
+}
+component B { desc: "b" }
+communicates A -> B via HTTP
+communicates A -> B via HTTP

@@ -1,0 +1,8 @@
+{
+  "name": "test",
+  "parseError": {
+    "line": 1,
+    "col": 1,
+    "messageDe": "Property 'desc' steht außerhalb einer Komponente"
+  }
+}

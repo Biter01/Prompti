@@ -1,0 +1,8 @@
+{
+  "name": "test",
+  "parseError": {
+    "line": 4,
+    "col": 1,
+    "messageDe": "settings muss am Anfang der Datei stehen"
+  }
+}

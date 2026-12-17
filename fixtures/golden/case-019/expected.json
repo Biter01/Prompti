@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 5,
+      "col": 19,
+      "messageDe": "communicates: 'B' existiert nicht. Meintest du 'Bb'?"
+    }
+  ]
+}

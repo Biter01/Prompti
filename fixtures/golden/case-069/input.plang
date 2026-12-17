@@ -1,0 +1,2 @@
+component A { context: "x" }
+component B { needs: Z }

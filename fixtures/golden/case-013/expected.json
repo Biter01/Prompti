@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 5,
+      "col": 25,
+      "messageDe": "Die Art der Verbindung nach 'via' darf nicht leer sein"
+    }
+  ]
+}

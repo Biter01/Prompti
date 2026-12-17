@@ -1,0 +1,8 @@
+{
+  "name": "test",
+  "parseError": {
+    "line": 1,
+    "col": 24,
+    "messageDe": "'existing' darf nicht in einem existing-Block stehen (nur auf oberster Ebene)"
+  }
+}

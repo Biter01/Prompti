@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 1,
+      "messageDe": "Task 'A' heißt gleich wie die Komponente in Zeile 1; needs-Verweise wären mehrdeutig"
+    }
+  ]
+}

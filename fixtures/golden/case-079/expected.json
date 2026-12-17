@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 2,
+      "col": 32,
+      "messageDe": "needs: 'Backend.restap' existiert nicht. Meintest du 'Backend.restapi'?"
+    }
+  ]
+}

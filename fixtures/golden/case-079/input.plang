@@ -1,0 +1,2 @@
+component Backend { desc: "b" component restapi { desc: "r" } }
+component F { desc: "f" needs: Backend.restap }

@@ -1,0 +1,8 @@
+{
+  "name": "test",
+  "parseError": {
+    "line": 1,
+    "col": 25,
+    "messageDe": "Ein task darf nicht in einer Komponente stehen (Tasks nur auf oberster Ebene)"
+  }
+}

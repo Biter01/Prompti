@@ -1,0 +1,2 @@
+settings { keyword owner { required: true inherit: true } }
+component A { desc: "a" owner: "Sebastian" component B { desc: "b" } }

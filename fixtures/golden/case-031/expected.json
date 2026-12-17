@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 31,
+      "messageDe": "Bestand 'A' kann nicht von Task 't' abhängen"
+    }
+  ]
+}

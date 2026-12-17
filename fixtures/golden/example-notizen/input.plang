@@ -1,0 +1,22 @@
+# Beispiel: Modus ohne Tasks. Die ganze Datei wird zu einem einzigen Prompt.
+
+settings {
+    output_language: en
+}
+
+component NotesApp {
+    desc: "Small CLI note-taking app"
+    context: "Python 3.12, only the standard library"
+
+    component Storage {
+        desc: "Stores notes as JSON in ~/.notes.json"
+        done: "Notes survive a restart"
+    }
+
+    component Commands {
+        desc: "Commands add, list and delete"
+        needs: NotesApp.Storage
+        logic: "delete asks for confirmation"
+        done: ["notes add \"text\" works", "notes list shows numbered notes"]
+    }
+}

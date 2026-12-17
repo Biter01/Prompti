@@ -1,0 +1,8 @@
+{
+  "name": "test",
+  "parseError": {
+    "line": 1,
+    "col": 13,
+    "messageDe": "'}' fehlt: component 'A' nicht geschlossen"
+  }
+}

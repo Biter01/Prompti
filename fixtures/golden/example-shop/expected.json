@@ -1,0 +1,8 @@
+{
+  "name": "shop",
+  "diagnostics": [],
+  "files": [
+    "01-backend_api.md",
+    "02-frontend_ui.md"
+  ]
+}

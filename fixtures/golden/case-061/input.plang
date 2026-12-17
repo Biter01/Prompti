@@ -1,0 +1,5 @@
+settings { keyword desc { required: false } }
+
+component A {
+    desc: "Komponente A"
+}

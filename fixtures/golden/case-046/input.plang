@@ -1,0 +1,8 @@
+settings {
+                section implement { title: "Zu bauen" }
+                section rules { text: "- Nur „{implement}“ anfassen." }
+            }
+
+component A {
+    desc: "Komponente A"
+}

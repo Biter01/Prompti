@@ -1,0 +1,5 @@
+settings { output_language: en }
+
+component A {
+    desc: "Komponente A"
+}

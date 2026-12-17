@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 17,
+      "messageDe": "'files' muss ein String oder eine Liste von Strings sein"
+    }
+  ]
+}

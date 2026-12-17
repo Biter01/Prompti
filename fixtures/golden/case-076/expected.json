@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 2,
+      "col": 25,
+      "messageDe": "'farbe' ist nicht deklariert (strict: true). Deklariere es in settings als keyword."
+    }
+  ]
+}

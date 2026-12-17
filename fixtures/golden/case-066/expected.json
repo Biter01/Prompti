@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 2,
+      "col": 10,
+      "messageDe": "Komponente 'A' ist doppelt definiert (zuerst Zeile 1)"
+    }
+  ]
+}

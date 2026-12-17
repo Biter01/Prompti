@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 1,
+      "messageDe": "Zyklische Abhängigkeit zwischen Tasks: a → b → a"
+    }
+  ]
+}

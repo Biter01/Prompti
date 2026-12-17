@@ -1,0 +1,5 @@
+settings { section task { title: "Auftrag" } }
+
+component A {
+    desc: "Komponente A"
+}

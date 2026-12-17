@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 25,
+      "messageDe": "Property 'desc' kommt in component A doppelt vor (zuerst Zeile 1)"
+    }
+  ]
+}

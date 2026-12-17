@@ -1,0 +1,5 @@
+settings { modell: "x" }
+
+component A {
+    desc: "Komponente A"
+}

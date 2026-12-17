@@ -1,0 +1,24 @@
+existing Auth {
+    desc: "Bestehender Login"
+    context: "Django 4.2"
+    files: ["auth/views.py", "auth/models.py"]
+    component Session { desc: "Sessions" logic: "Cookie, 30 Minuten" }
+    component Mail { desc: "Mailversand" }
+}
+task twofactor {
+    desc: "Zweiter Faktor"
+    files: "auth/totp.py"
+    changes: Auth.Session
+    component TwoFactor { desc: "TOTP" needs: Auth.Mail done: "401 ohne Code" }
+}
+task web {
+    component Frontend {
+        desc: "Web"
+        component Button { desc: "Button" }
+    }
+}
+communicates Frontend.Button -> TwoFactor via HTTP {
+    desc: "POST /totp"
+    logic: "Bei 401 Fehlermeldung"
+}
+communicates Frontend -> Auth via "Cookie-Session"

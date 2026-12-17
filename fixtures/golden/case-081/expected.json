@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 12,
+      "messageDe": "Keyword 'security' ist deklariert, wird aber nirgends verwendet"
+    }
+  ]
+}

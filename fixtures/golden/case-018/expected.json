@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 3,
+      "col": 14,
+      "messageDe": "communicates: 't' ist ein Task. communicates verbindet Komponenten"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 6,
+      "col": 1,
+      "messageDe": "Verbindung A -> B via HTTP ist doppelt (zuerst Zeile 5)"
+    }
+  ]
+}

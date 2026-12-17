@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 20,
+      "messageDe": "Ungültiger Wert 'pdf' für 'output', erlaubt: md, txt"
+    }
+  ]
+}

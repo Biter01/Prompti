@@ -1,0 +1,2 @@
+existing A { desc: "a" }
+component B { desc: "b" needs: A }

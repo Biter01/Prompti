@@ -1,0 +1,2 @@
+settings { keyword done { label: "Akzeptanz" } }
+component A { desc: "a" done: "x" }

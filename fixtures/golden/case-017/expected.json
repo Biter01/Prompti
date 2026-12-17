@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 7,
+      "col": 32,
+      "messageDe": "'port' ist nicht deklariert (strict: true). Deklariere es in settings als keyword."
+    }
+  ]
+}

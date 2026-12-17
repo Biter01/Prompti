@@ -1,0 +1,1 @@
+task t { existing A { desc: "a" } }

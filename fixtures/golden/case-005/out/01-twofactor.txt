@@ -1,0 +1,59 @@
+task: twofactor
+needs: Frontend.Button, Frontend
+builds_on: Auth.Mail
+changes: Auth.Session
+connections: Frontend.Button -> TwoFactor via HTTP, Frontend -> Auth via Cookie-Session
+
+TASK: TWOFACTOR
+===============
+
+Zweiter Faktor
+
+- Files: auth/totp.py
+
+Constraints
+-----------
+
+- Django 4.2 (from: Auth)
+
+To implement
+------------
+
+TwoFactor — TOTP
+
+- Done when: 401 ohne Code
+- Requires: Auth.Mail
+
+Auth.Session — Sessions (existing, adapt)
+
+- Behaviour: Cookie, 30 Minuten
+
+Interfaces (do not change)
+--------------------------
+
+Frontend.Button — Button
+
+Frontend — Web
+
+Existing code (do not change)
+-----------------------------
+
+Auth.Mail — Mailversand
+
+- Constraints: Django 4.2 (from: Auth)
+
+Connections
+-----------
+
+- Frontend.Button -> TwoFactor via HTTP: POST /totp
+  - Behaviour: Bei 401 Fehlermeldung
+- Frontend -> Auth via Cookie-Session
+
+Rules
+-----
+
+- Only change the components listed under "To implement".
+- The components under "Interfaces (do not change)" are fixed. If they do not fit, report the problem instead of changing them.
+- Components marked "existing, adapt" already exist: adapt the existing code instead of rewriting it.
+- The code under "Existing code (do not change)" already exists. Use it instead of rebuilding it, and do not change it.
+- The task is only complete when all "Done when" criteria are met.

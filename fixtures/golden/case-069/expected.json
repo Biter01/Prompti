@@ -1,0 +1,23 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 1,
+      "messageDe": "Komponente 'A' hat keine 'desc' (Pflichtfeld)"
+    },
+    {
+      "level": "error",
+      "line": 2,
+      "col": 1,
+      "messageDe": "Komponente 'B' hat keine 'desc' (Pflichtfeld)"
+    },
+    {
+      "level": "error",
+      "line": 2,
+      "col": 22,
+      "messageDe": "needs: 'Z' existiert nicht."
+    }
+  ]
+}

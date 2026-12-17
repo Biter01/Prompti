@@ -1,0 +1,8 @@
+{
+  "name": "test",
+  "diagnostics": [],
+  "files": [
+    "01-twofactor.txt",
+    "02-web.txt"
+  ]
+}

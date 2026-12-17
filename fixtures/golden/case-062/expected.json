@@ -1,0 +1,14 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "warning",
+      "line": 1,
+      "col": 25,
+      "messageDe": "'Logic' unterscheidet sich nur in Groß-/Kleinschreibung von Keyword 'logic'"
+    }
+  ],
+  "files": [
+    "test.md"
+  ]
+}

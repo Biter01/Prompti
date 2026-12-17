@@ -1,0 +1,3 @@
+settings { keyword team { } }
+existing E { desc: "e" team: "x" }
+component A { desc: "a" needs: E }

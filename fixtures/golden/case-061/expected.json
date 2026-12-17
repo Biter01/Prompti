@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 27,
+      "messageDe": "Beim eingebauten Keyword 'desc' darf nur label und hint geändert werden, nicht 'required'"
+    }
+  ]
+}

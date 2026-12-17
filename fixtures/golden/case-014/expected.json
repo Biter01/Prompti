@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 5,
+      "col": 32,
+      "messageDe": "'done' ist in communicates nicht erlaubt"
+    }
+  ]
+}

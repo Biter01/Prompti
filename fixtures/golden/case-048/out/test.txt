@@ -1,0 +1,14 @@
+task: test
+
+AUFGABE: TEST
+=============
+
+Umzusetzen
+----------
+
+A — Komponente A
+
+Regeln
+------
+
+- Ändere nur die Komponenten unter „Umzusetzen“.

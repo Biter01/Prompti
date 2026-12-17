@@ -1,0 +1,43 @@
+task: web
+needs: TwoFactor
+builds_on: Auth
+connections: Frontend.Button -> TwoFactor via HTTP, Frontend -> Auth via Cookie-Session
+
+TASK: WEB
+=========
+
+To implement
+------------
+
+Frontend — Web
+
+Frontend.Button — Button
+
+Interfaces (do not change)
+--------------------------
+
+TwoFactor — TOTP
+
+Existing code (do not change)
+-----------------------------
+
+Auth — Bestehender Login
+
+- Constraints: Django 4.2
+- Files:
+  * auth/views.py
+  * auth/models.py
+
+Connections
+-----------
+
+- Frontend.Button -> TwoFactor via HTTP: POST /totp
+  - Behaviour: Bei 401 Fehlermeldung
+- Frontend -> Auth via Cookie-Session
+
+Rules
+-----
+
+- Only change the components listed under "To implement".
+- The components under "Interfaces (do not change)" are fixed. If they do not fit, report the problem instead of changing them.
+- The code under "Existing code (do not change)" already exists. Use it instead of rebuilding it, and do not change it.

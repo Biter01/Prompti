@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 10,
+      "messageDe": "'farbe' ist in einem task nicht erlaubt. Erlaubt sind: changes, context, desc, files, model, needs"
+    }
+  ]
+}

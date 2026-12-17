@@ -1,0 +1,7 @@
+settings { strict: true }
+
+component A {
+    desc: "Komponente A"
+}
+component B { desc: "b" }
+communicates A -> B via HTTP { port: 80 }

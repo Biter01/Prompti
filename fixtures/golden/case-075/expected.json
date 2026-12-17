@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 1,
+      "col": 25,
+      "messageDe": "'model' ist eine Einstellung und gehört in settings oder in den task"
+    }
+  ]
+}

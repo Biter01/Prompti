@@ -1,0 +1,2 @@
+task a { component A { desc: "a" needs: B } }
+task b { component B { desc: "b" needs: A } }

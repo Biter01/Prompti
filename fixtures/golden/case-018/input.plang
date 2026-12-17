@@ -1,0 +1,3 @@
+task t { component A { desc: "a" } }
+task u { component B { desc: "b" } }
+communicates t -> B via HTTP

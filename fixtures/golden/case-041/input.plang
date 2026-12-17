@@ -1,0 +1,24 @@
+settings {
+    model: "m-default"
+    keyword language { label: "Sprache" inherit: true hint: "Implementierungssprache" }
+}
+task frontend {
+    model: "m-small"
+    component Frontend {
+        desc: "Web-Frontend"
+        context: "React"
+        component Button {
+            desc: "Button"
+            needs: Backend.api
+            done: "klickbar"
+        }
+    }
+}
+task backend {
+    context: "Postgres"
+    component Backend {
+        desc: "Backend"
+        language: "Python"
+        component api { desc: "API" logic: "POST /login" done: "200" }
+    }
+}

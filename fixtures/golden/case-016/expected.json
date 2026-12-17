@@ -1,0 +1,11 @@
+{
+  "name": "test",
+  "diagnostics": [
+    {
+      "level": "error",
+      "line": 4,
+      "col": 19,
+      "messageDe": "'A' kann nicht mit sich selbst kommunizieren"
+    }
+  ]
+}

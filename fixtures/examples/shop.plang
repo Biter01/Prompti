@@ -1,0 +1,80 @@
+# Beispiel: Modus mit Tasks. Jeder task wird zu einer Prompt-Datei.
+
+settings {
+    name: shop
+    model: "claude-opus-5-5"
+    output: md
+    output_dir: "prompts"
+    output_language: de
+
+    keyword language {
+        label: "Programmiersprache"
+        inherit: true
+        hint: "Sprache, in der implementiert wird"
+    }
+    keyword security {
+        label: "Sicherheitsanforderungen"
+        inherit: true
+        hint: "Muss vom Agent zwingend eingehalten werden"
+    }
+}
+
+# Bestand: Code, der schon existiert. Erzeugt keinen eigenen Prompt.
+existing Datenbank {
+    desc: "Postgres-Datenbank mit Benutzertabelle"
+    files: ["db/schema.sql"]
+
+    component users {
+        desc: "Tabelle users"
+        logic: "Spalten: id, email (eindeutig), password_hash"
+    }
+}
+
+task backend_api {
+    desc: "REST-API für Login bereitstellen"
+    context: "Bestehende Postgres-Datenbank, Schema siehe db/schema.sql"
+
+    component Backend {
+        desc: "Backend, das mit dem Frontend kommuniziert"
+        language: "Python 3.12 mit FastAPI"
+        security: "Passwörter nur gehasht speichern (argon2)"
+
+        component restapi {
+            desc: "REST-Schnittstelle"
+            logic: """
+                POST /login nimmt { email, password } entgegen.
+                Bei Erfolg: 200 mit JWT, sonst 401 ohne Details.
+            """
+            needs: Datenbank.users
+            done: [
+                "POST /login liefert bei gültigen Daten ein JWT",
+                "Fehlversuche liefern 401",
+                "Tests in tests/test_login.py sind grün",
+            ]
+        }
+    }
+}
+
+task frontend_ui {
+    model: "claude-sonnet-5-5"
+
+    component Frontend {
+        desc: "Web-Frontend"
+        context: "Bereits vorhanden, React 19 mit TypeScript"
+        language: "TypeScript"
+
+        component LoginButton {
+            desc: "Login-Button"
+            logic: "Wird rot, wenn der User ohne Eingabe klickt"
+            needs: Backend.restapi
+            done: "Klick ruft POST /login auf und speichert das JWT"
+            design: "Primärfarbe aus theme.ts"
+        }
+    }
+}
+
+# Verbindungen: wer mit wem worüber spricht (bestimmen keine Reihenfolge)
+communicates Frontend.LoginButton -> Backend.restapi via HTTP {
+    desc: "POST /login mit JSON { email, password }, Antwort JWT"
+}
+communicates Backend -> Datenbank via "SQL über psycopg"
