@@ -103,10 +103,51 @@ const moved = /task frontend_ui \{[\s\S]*component restapi \{/.test(src);
 report("5 move:", moved, "| status:", await status());
 await page.screenshot({ path: join(SHOTS, "e5.png") });
 
-// 6. connections overview
+// 6. drag a new component from the palette onto the canvas
+const dragFromFlyout = async (category, index, to, grabAt = { x: 14, y: 12 }) => {
+  await page.locator(".blocklyToolboxCategory", { hasText: category }).click();
+  await page.waitForTimeout(400);
+  const b = await page.locator(".blocklyFlyout .blocklyDraggable").nth(index).boundingBox();
+  await page.mouse.move(b.x + grabAt.x, b.y + grabAt.y);
+  await page.mouse.down();
+  await page.mouse.move(b.x + 300, b.y + 200, { steps: 10 });
+  await page.mouse.move(to.x + grabAt.x, to.y + grabAt.y, { steps: 15 });
+  await page.waitForTimeout(200);
+  await page.mouse.up();
+  await page.waitForTimeout(800);
+};
+const canvas = await page.locator(".blocklySvg").first().boundingBox();
+const restBox = await blockOf("restapi").boundingBox();
+await dragFromFlyout("Structure", 1, { x: restBox.x, y: restBox.y + restBox.height });
+src = await source();
+report("6 new component:", src.includes("component NewComponent {"), "| status:", await status());
+await page.screenshot({ path: join(SHOTS, "e6.png") });
+
+// 7. drag a desc field into the new component (it has no text yet)
+await page.locator(".tree-row.kind-component", { hasText: /NewComponent/ }).first().click();
+await page.waitForTimeout(500);
+const comp = await blockOf("NewComponent").boundingBox();
+await dragFromFlyout("Fields", 0, { x: comp.x + 16, y: comp.y + 40 });
+src = await source();
+report("7 field in new component:", /component NewComponent \{\n\s*desc: ""\n\s*\}/.test(src), "| status:", await status());
+await page.screenshot({ path: join(SHOTS, "e7.png") });
+
+// 8. type a description into the empty field
+const newComp = blockOf("NewComponent");
+const field = newComp.locator(".blocklyEditableField").nth(1);
+await field.click();
+await page.waitForTimeout(300);
+await page.keyboard.type("Created in the block editor");
+await page.mouse.click(canvas.x + canvas.width - 60, canvas.y + canvas.height - 60);
+await page.waitForTimeout(800);
+src = await source();
+report("8 typed description:", /component NewComponent \{\n\s*desc: "Created in the block editor"\n\s*\}/.test(src), "| status:", await status());
+await page.screenshot({ path: join(SHOTS, "e8.png") });
+
+// 9. connections overview
 await page.getByRole("tab", { name: "Connections" }).click();
 await page.waitForTimeout(300);
-await page.screenshot({ path: join(SHOTS, "e6.png") });
+await page.screenshot({ path: join(SHOTS, "e9.png") });
 
 console.log("errors:", JSON.stringify(errors));
 await browser.close();

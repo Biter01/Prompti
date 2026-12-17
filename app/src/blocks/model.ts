@@ -104,6 +104,11 @@ function fieldsOf(owner: string, props: readonly Property[], ctx: Context): MFie
     const label = known?.label ?? p.name;
     if (REF_KEYS.has(p.name)) {
       const items = p.value.kind === "list" ? p.value.items : [p.value];
+      if (items.length === 0) {
+        // `needs: []`: an empty reference block, so the field stays visible and editable
+        out.push({ id: `field:${owner}:${p.name}:0`, origin: { owner, key: p.name }, key: p.name, label, kind: "ref", value: "", lines: false, span: p.span });
+        continue;
+      }
       items.forEach((item, i) => {
         out.push({
           id: `field:${owner}:${p.name}:${i}`,

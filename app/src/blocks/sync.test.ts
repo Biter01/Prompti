@@ -216,3 +216,26 @@ describe("round trip over all golden inputs", () => {
     }
   });
 });
+
+describe("new empty blocks", () => {
+  it("keeps a field block that was just dropped in, even before it has text", () => {
+    const m = update(model(), "component:Api.Login", (n) => ({ ...n, fields: [...n.fields, newField("logic", "text", "")] }));
+    const out = syncModel(SPEC, m).source;
+    expect(out).toContain('desc: "Login endpoint"\n            logic: ""');
+  });
+
+  it("keeps a reference block that has no target yet", () => {
+    const m = update(model(), "component:Api.Login", (n) => ({ ...n, fields: [...n.fields, newField("needs", "ref", "")] }));
+    const out = syncModel(SPEC, m).source;
+    expect(out).toContain("needs: []");
+    const again = model(out);
+    const login = again.nodes.flatMap((t) => t.children).flatMap((c) => c.children).find((n) => n.id === "component:Api.Login");
+    expect(login?.fields.filter((f) => f.key === "needs").map((f) => f.value)).toEqual([""]);
+    expect(syncModel(out, again).source).toBe(out);
+  });
+  it("adds fields to a component that was just added", () => {
+    const step1 = syncModel(SPEC, update(model(), "task:backend", (n) => ({ ...n, children: [...n.children, newNode("component", "NewComponent")] }))).source;
+    const step2 = syncModel(step1, update(model(step1), "component:NewComponent", (n) => ({ ...n, fields: [newField("desc", "text", "")] }))).source;
+    expect(step2).toContain('component NewComponent {\n        desc: ""\n    }');
+  });
+});

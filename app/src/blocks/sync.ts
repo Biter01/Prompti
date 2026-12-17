@@ -81,11 +81,16 @@ function groups(fields: readonly MField[]): Map<string, Group> {
 
 const signature = (g: Group | undefined): string => (g === undefined ? "" : `${g.kind}\u0000${g.values.join("\u0001")}`);
 
+/**
+ * The value a field block writes. A block that is there always writes a value, even when its
+ * text is still empty (`desc: ""`), so a block that was just dropped in stays where it is; only
+ * removing the block removes the field. Settings are the exception: an empty setting is removed.
+ */
 function toFieldValue(ownerKind: string, key: string, g: Group, wasList: boolean): FieldValue | undefined {
   if (g.kind === "ref") {
     const refs = g.values.map((v) => v.trim()).filter((v) => v !== "");
-    if (refs.length === 0) return undefined;
-    return refs.length === 1 ? path(refs[0] as string) : { kind: "list", items: refs.map(path) };
+    if (refs.length === 1) return path(refs[0] as string);
+    return { kind: "list", items: refs.map(path) };
   }
   const value = g.values[0] ?? "";
   if (g.kind === "bool") return { kind: "bool", value: value.trim() === "true" };
@@ -96,11 +101,12 @@ function toFieldValue(ownerKind: string, key: string, g: Group, wasList: boolean
   }
   if (g.lines) {
     const entries = value.split("\n").map((l) => l.trimEnd()).filter((l) => l.trim() !== "");
-    if (entries.length === 0) return undefined;
-    return entries.length === 1 && !wasList ? str(entries[0] as string) : { kind: "list", items: entries.map(str) };
+    if (entries.length === 1 && !wasList) return str(entries[0] as string);
+    if (entries.length === 0 && !wasList) return str("");
+    return { kind: "list", items: entries.map(str) };
   }
   const text = value.replace(/\s+$/, "");
-  return text.trim() === "" ? undefined : str(text);
+  return str(text.trim() === "" ? "" : text);
 }
 
 function fieldInputs(ownerKind: string, fields: readonly MField[]): FieldInput[] {

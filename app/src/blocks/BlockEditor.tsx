@@ -71,7 +71,22 @@ export function BlockEditor({ session, analysis, layout, focus, onSelect }: Prop
     workspace.MAX_UNDO = 0;
     ws.current = workspace;
 
+    // An unexpected failure must not leave the canvas out of step with the file: report it and
+    // draw the blocks from the file again, so the editor stays usable.
+    const recover = (e: unknown) => {
+      session.notify(`The change could not be applied: ${e instanceof Error ? e.message : String(e)}`);
+      render(workspace, session.state.analysis ?? latest.current.analysis, latest.current.layout);
+    };
+
     const sync = () => {
+      try {
+        syncNow();
+      } catch (e) {
+        recover(e);
+      }
+    };
+
+    const syncNow = () => {
       pendingSync.current = undefined;
       if (workspace.isDragging()) return;
       const { analysis: current, layout: currentLayout } = latest.current;
@@ -124,7 +139,8 @@ export function BlockEditor({ session, analysis, layout, focus, onSelect }: Prop
           if (moved) await session.saveLayout(positions);
           // put back blocks that cannot live where they were dropped
           render(workspace, session.state.analysis ?? latest.current.analysis, positions);
-        });
+        })
+        .catch(recover);
     };
 
     const schedule = () => {
