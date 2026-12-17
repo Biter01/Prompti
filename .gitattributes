@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.plang text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.json  text eol=lf
+*.ts    text eol=lf
+*.tsx   text eol=lf
+*.png   binary
+*.ico   binary
+*.icns  binary
