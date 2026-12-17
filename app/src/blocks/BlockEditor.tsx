@@ -9,7 +9,7 @@ import * as En from "blockly/msg/en";
 import { useEffect, useRef } from "react";
 import type { Session } from "../lib/session";
 import { offsetOf } from "../lib/tree";
-import { COLOURS, dropdownOptions, registerBlocks } from "./definitions";
+import { COLOURS, dropdownOptions, registerBlocks, shadeComponents } from "./definitions";
 import { componentOptions, diagnosticsByBlock, keywordLabels, modelFromDocument, referenceOptions } from "./model";
 import type { Layout } from "./state";
 import { toolbox, workspaceState } from "./state";
@@ -205,6 +205,7 @@ export function BlockEditor({ session, analysis, layout, focus, onSelect }: Prop
         d.span?.start ?? (d.pos ? offsetOf(source, d.pos.line, d.pos.col) : -1),
       );
       for (const [id, messages] of warnings) workspace.getBlockById(id)?.setWarningText(messages.join("\n"));
+      shadeComponents(workspace);
       workspace.setScale(scale);
       workspace.scroll(scrollX, scrollY);
       if (selected) workspace.getBlockById(selected)?.select();

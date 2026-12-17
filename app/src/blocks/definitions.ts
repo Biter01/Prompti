@@ -17,6 +17,40 @@ export const COLOURS = {
   free: "#FF6680",
 } as const;
 
+/** Nesting levels that get their own shade; deeper components share the darkest one. */
+export const COMPONENT_SHADES = 5;
+const DEEPEST = "#0B2A66";
+
+/**
+ * Colour of a component block: the deeper it is nested (counted in components around it),
+ * the darker its blue, so the levels of a refinement stand out.
+ */
+export function componentColour(depth: number): string {
+  const level = Math.max(0, Math.min(Math.floor(depth), COMPONENT_SHADES - 1));
+  const t = level * 0.2;
+  const channel = (i: number) => {
+    const from = parseInt(COLOURS.component.slice(1 + 2 * i, 3 + 2 * i), 16);
+    const to = parseInt(DEEPEST.slice(1 + 2 * i, 3 + 2 * i), 16);
+    return Math.round(from + (to - from) * t).toString(16).padStart(2, "0");
+  };
+  return `#${channel(0)}${channel(1)}${channel(2)}`;
+}
+
+/** Number of component blocks around a block. */
+export function componentDepth(block: Blockly.Block): number {
+  let depth = 0;
+  for (let p = block.getSurroundParent(); p !== null; p = p.getSurroundParent()) if (p.type === "pl_component") depth++;
+  return depth;
+}
+
+/** Gives every component block the shade of its nesting level. */
+export function shadeComponents(workspace: Blockly.Workspace): void {
+  for (const block of workspace.getBlocksByType("pl_component", false)) {
+    const colour = componentColour(componentDepth(block));
+    if (block.getColour().toLowerCase() !== colour) block.setColour(colour);
+  }
+}
+
 /** Options of the reference dropdowns; updated before every render. */
 export const dropdownOptions = {
   references: [] as string[],

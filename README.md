@@ -58,6 +58,7 @@ The spec is shown as Scratch-like blocks:
   implemented in order; `needs` makes one task wait for another.
 - **component** (blue): a part of the application. Components nest, so you refine the
   application step by step; fields marked as inherited are passed down to sub-components.
+  The deeper a component is nested, the darker its blue, so the levels stand out.
 - **existing** (grey): code that is already there; it is described to the agent but not built.
 - **fields** (purple and teal): description, constraints, behaviour, done criteria, `needs`
   and your own keywords.
