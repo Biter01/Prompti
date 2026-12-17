@@ -169,33 +169,8 @@ Example for Claude Code (other MCP clients are configured the same way):
 claude mcp add prompti -- node /path/to/Prompti/packages/mcp/dist/main.js /path/to/repo/app.plang
 ```
 
-## Desktop app
+## Download
 
-```bash
-pnpm --filter @prompti/app dev          # UI in the browser with an in-memory demo project
-pnpm --filter @prompti/app tauri dev    # the desktop app (needs Rust and the Tauri prerequisites)
-pnpm --filter @prompti/app tauri build  # installer for the current platform
-```
+Go to releases and download the latest Windows version [Releases](https://github.com/Biter01/Prompti/releases).
 
-Open the folder of a code repository; Prompti opens the `.plang` file in it (or creates one).
-
-- **Blocks**: the spec as Scratch-like blocks. Tasks and components are C-shaped blocks with a
-  mouth for fields and one for sub-components; drag fields and components from the palette,
-  rename them in place, drag them elsewhere, or drop them on the trash can. The palette is
-  generated from the spec, so declared keywords appear as field blocks. `needs`, `changes`
-  and connection ends are dropdowns of existing components. Problems appear as warnings on
-  the blocks they concern.
-- **Connections**: a small overview of who talks to whom, by task.
-- **Details**, **Prompt** and **Source** (read only) for the selected node.
-
-Every change is written to the spec at once (with undo and redo); the outline, problems, task
-status and prompt preview update live, and changes made by agents or other editors are picked
-up by a file watcher. **Generate prompts** writes the prompt files into `output_dir`.
-Block positions are kept in `<spec>.layout.json` next to the spec.
-
-The README screenshots are taken from the browser demo with
-`CHROME_PATH=/path/to/chrome pnpm --filter @prompti/app screenshots` (with the preview server running).
-
-An end-to-end check of the block editor runs against the browser demo:
-`pnpm --filter @prompti/app build && pnpm --filter @prompti/app preview`, then
-`CHROME_PATH=/path/to/chrome pnpm --filter @prompti/app e2e`.
+Other platforms are currently not supported but will be in the futzre
