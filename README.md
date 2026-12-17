@@ -66,6 +66,19 @@ Example for Claude Code (other MCP clients are configured the same way):
 claude mcp add prompti -- node /path/to/Prompti/packages/mcp/dist/main.js /path/to/repo/app.plang
 ```
 
+## Desktop app
+
+```bash
+pnpm --filter @prompti/app dev          # UI in the browser with an in-memory demo project
+pnpm --filter @prompti/app tauri dev    # the desktop app (needs Rust and the Tauri prerequisites)
+pnpm --filter @prompti/app tauri build  # installer for the current platform
+```
+
+Open the folder of a code repository; Prompti opens the `.plang` file in it (or creates one).
+Every change is written to the file at once, the outline, problems, task status and prompt
+preview update live, and changes made by agents or other editors are picked up by a file
+watcher. **Generate prompts** writes the prompt files into `output_dir`.
+
 ## Status
 
 Prompti is a port of the PromptLang prototype from Python to TypeScript.
