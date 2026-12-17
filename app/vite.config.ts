@@ -17,7 +17,10 @@ export default defineConfig({
     strictPort: true,
     host: host || false,
     hmr: host ? { protocol: "ws", host, port: 1421 } : undefined,
-    watch: { ignored: ["**/src-tauri/**"] },
+    // The app saves the spec on every change. If that file is part of the module graph (the
+    // browser demo bundles fixtures/examples/shop.plang), the dev server would reload the page
+    // after each save and the open project would be gone.
+    watch: { ignored: ["**/src-tauri/**", "**/fixtures/**"] },
   },
   envPrefix: ["VITE_", "TAURI_ENV_"],
   build: {
