@@ -173,4 +173,4 @@ claude mcp add prompti -- node /path/to/Prompti/packages/mcp/dist/main.js /path/
 
 Go to releases and download the latest Windows version [Releases](https://github.com/Biter01/Prompti/releases).
 
-Other platforms are currently not supported but will be in the futzre
+Other platforms are currently not supported but will be in the future
