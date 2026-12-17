@@ -199,8 +199,3 @@ The README screenshots are taken from the browser demo with
 An end-to-end check of the block editor runs against the browser demo:
 `pnpm --filter @prompti/app build && pnpm --filter @prompti/app preview`, then
 `CHROME_PATH=/path/to/chrome pnpm --filter @prompti/app e2e`.
-
-## Status
-
-Prompti is a port of the PromptLang prototype from Python to TypeScript.
-See `CLAUDE.md` for the working rules.

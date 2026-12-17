@@ -6,3 +6,4 @@ app/src-tauri/target/
 app/src-tauri/gen/
 .DS_Store
 __pycache__/
+fixtures/
