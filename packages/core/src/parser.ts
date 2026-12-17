@@ -45,7 +45,7 @@ import type {
   Task,
   Value,
 } from "./ast.js";
-import { dotted } from "./ast.js";
+import { dotted, linkParents } from "./ast.js";
 import type { Diagnostic, Position, Span } from "./diagnostics.js";
 import { normalizeSource, tokenize, type Token, type TokenKind } from "./lexer.js";
 
@@ -533,5 +533,6 @@ export function parse(source: string): ParseResult {
   const lexed = tokenize(text);
   const parser = new Parser(lexed.tokens);
   const document = parser.parseDocument(text, lexed.comments);
+  linkParents(document);
   return { document, errors: [...lexed.errors, ...parser.errors] };
 }

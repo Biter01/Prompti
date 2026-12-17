@@ -28,6 +28,14 @@ export type { ParseResult } from "./parser.js";
 export { Program, validate } from "./validator.js";
 export type { Resolved, ResolvedRelation } from "./validator.js";
 export * as spec from "./spec.js";
+export {
+  addComponent, addKeyword, addRelation, addTask, applyEdits, EditError, fieldValue, formatValue, indentUnit,
+  isIdentifier, moveComponent, moveTask, path, remove, rename, setField, str,
+} from "./edits.js";
+export type {
+  AddComponentOptions, AddRelationInput, FieldInput, FieldValue, KeywordInput, NodeRef, ParentRef, RemoveOptions,
+  TextEdit,
+} from "./edits.js";
 export type { Config, KeywordDef, Language, OutputFormat, SectionName } from "./spec.js";
 
 /** Everything known about a source text after one pass through the pipeline. */
