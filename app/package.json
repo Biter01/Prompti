@@ -9,7 +9,8 @@
     "build": "tsc -p tsconfig.json --noEmit && vite build",
     "preview": "vite preview",
     "tauri": "tauri",
-    "e2e": "node e2e/blocks.e2e.mjs"
+    "e2e": "node e2e/blocks.e2e.mjs",
+    "screenshots": "node e2e/screenshots.mjs"
   },
   "dependencies": {
     "@blockly/field-multilineinput": "^13.5.1",

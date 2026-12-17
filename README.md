@@ -12,6 +12,109 @@ Scratch-like blocks; coding agents read tasks and report progress through an MCP
 .plang text → lexer → parser (AST) → validator → generator → prompt files
 ```
 
+## Goal
+
+Coding agents write good code when they get a clear, complete and well-scoped prompt, and poor
+code when they have to guess. Prompti's goal is to **prompt software better through structured
+modelling**: instead of writing one long prompt by hand, you model the application step by step
+as a tree of components with their descriptions, constraints, dependencies and done criteria, and
+cut the work into tasks. Prompti checks the model and turns each task into a prompt that contains
+exactly what the agent needs: what to build, what already exists, which interfaces must not
+change and when the task counts as done.
+
+Because the model is a plain text file in the repository, it is reviewed and versioned like code,
+and humans and agents always work from the same plan.
+
+## How to use
+
+### 1. Start Prompti
+
+Requirements: Node.js 22 or newer, pnpm and Git; for the desktop app also Rust and the
+[Tauri prerequisites](https://tauri.app/start/prerequisites/).
+
+```bash
+pnpm install
+pnpm --filter @prompti/app tauri dev    # desktop app
+pnpm --filter @prompti/app dev          # or: try it in the browser with a demo project (http://localhost:1420)
+```
+
+### 2. Open a project
+
+![Start screen](docs/images/start.png)
+
+**Open project folder…** opens the folder of your code repository; Prompti opens the `.plang`
+file in it, or offers to create one from a template (**New spec**). **Open spec…** picks a
+`.plang` file directly; its folder becomes the project folder.
+
+### 3. Model the application with blocks
+
+![Block editor](docs/images/blocks.png)
+
+The spec is shown as Scratch-like blocks:
+
+- **settings** (dark blue, left): name, model, output format and folder, and your own keywords
+  (for example *Programmiersprache* or *Sicherheitsanforderungen*), which then appear as field blocks.
+- **task** (orange): one unit of work for an agent, and later one prompt file. Tasks are
+  implemented in order; `needs` makes one task wait for another.
+- **component** (blue): a part of the application. Components nest, so you refine the
+  application step by step; fields marked as inherited are passed down to sub-components.
+- **existing** (grey): code that is already there; it is described to the agent but not built.
+- **fields** (purple and teal): description, constraints, behaviour, done criteria, `needs`
+  and your own keywords.
+- **communicates** (green): a connection between two components, for example "via HTTP".
+
+Click a name or a value to edit it, drag blocks to move them, drop them on the trash can to
+delete them. The **outline** on the left lists everything; clicking an entry centres its block.
+**Tasks** on the right shows each task with its status and whether it is ready to start, and
+**Problems** lists errors and warnings (they also appear as warning icons on the blocks).
+Every change is saved to the `.plang` file at once; **Undo** and **Redo** work across all of them.
+
+### 4. Add blocks from the palette
+
+![Palette](docs/images/palette.png)
+
+The categories on the left of the canvas hold new blocks: **Structure** (task, component,
+existing, connection), **Fields** (one block per keyword of the spec, plus `changes`, `model` and
+a free field) and **Keywords** (to declare your own). Drag a block into the mouth of a task or
+component. References such as `needs` are dropdowns of the components that exist.
+
+### 5. Check the connections
+
+![Connections](docs/images/connections.png)
+
+**Connections** shows which components talk to each other, grouped by task, so you can see at a
+glance what a task depends on.
+
+### 6. Review the prompt and the spec
+
+![Prompt preview](docs/images/prompt.png)
+
+**Prompt** shows the prompt of the selected task exactly as the agent will get it, including
+inherited fields, the components it builds on and the interfaces it must not change.
+**Details** shows the fields of the selected block, and **Source** the `.plang` text:
+
+![Source](docs/images/source.png)
+
+### 7. Generate the prompts
+
+**▶ Generate prompts** writes one prompt file per task into the output folder of the spec
+(`prompts/` by default). The button is disabled while the spec has errors.
+
+### 8. Hand the tasks to a coding agent
+
+Agents can read the prompt files directly, or use the MCP server, which always serves the
+current state of the spec and lets the agent report its progress:
+
+```bash
+pnpm --filter @prompti/mcp build
+claude mcp add prompti -- node /path/to/Prompti/packages/mcp/dist/main.js /path/to/repo/app.plang
+```
+
+Then ask the agent, for example, *"Take the next task from prompti, mark it in_progress and
+implement it."* Status reports (`in_progress`, `blocked`, `done`) are stored next to the spec and
+appear in the **Tasks** panel of the app. See [MCP server for coding agents](#mcp-server-for-coding-agents)
+for all tools.
+
 ## Repository layout
 
 ```
@@ -89,6 +192,9 @@ Every change is written to the spec at once (with undo and redo); the outline, p
 status and prompt preview update live, and changes made by agents or other editors are picked
 up by a file watcher. **Generate prompts** writes the prompt files into `output_dir`.
 Block positions are kept in `<spec>.layout.json` next to the spec.
+
+The README screenshots are taken from the browser demo with
+`CHROME_PATH=/path/to/chrome pnpm --filter @prompti/app screenshots` (with the preview server running).
 
 An end-to-end check of the block editor runs against the browser demo:
 `pnpm --filter @prompti/app build && pnpm --filter @prompti/app preview`, then
